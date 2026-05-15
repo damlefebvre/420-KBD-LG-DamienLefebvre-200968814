@@ -1,0 +1,25 @@
+@model Models.Teacher
+@{
+    ViewBag.PageTitle = "Prof - Details";
+}
+
+<div id="teacherDetailsPanel">
+    <!-- Rafraîchi périodiquement -->
+</div>
+
+@section Scripts {
+    <script>let teacherDetailsARP = null;
+
+        $(() => {
+            newSession(600);
+            teacherDetailsARP = new AutoRefreshedPanel(
+                "teacherDetailsPanel",
+                "/Teachers/GetTeacherDetails",
+                5,
+                postRefresh);
+        })
+
+        function postRefresh() {
+            RestoreDetailsState();
+        }</script>
+}

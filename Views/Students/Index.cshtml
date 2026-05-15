@@ -1,0 +1,46 @@
+@{ ViewBag.PageTitle = "Etudiants"; }
+<div id="StudentsListPanel">
+    <!-- Rafraichi periodiquement par AutoRefreshedPanel -->
+</div>
+@section Scripts {
+    <script>
+        let studentsListARP = null;
+        let searchTimer = null;
+
+        $(() => {
+            newSession(600);
+            studentsListARP = new AutoRefreshedPanel(
+                "StudentsListPanel",
+                "/Students/GetStudents",
+                5,
+                studentsListPostRefresh);
+        })
+
+        function attachSearchEvents() {
+            $("#searchInput").off().on('keyup', function () {
+                clearTimeout(searchTimer);
+                searchTimer = setTimeout(() => {
+                    $.get("/Students/SetSearch?searchString=" + $("#searchInput").val(), () => {
+                        studentsListARP.refresh(true);
+                    });
+                }, 300);
+            });
+            $("#searchInput").off('search').on('search', function () {
+                clearTimeout(searchTimer);
+                $.get("/Students/SetSearch?searchString=" + $("#searchInput").val(), () => {
+                    studentsListARP.refresh(true);
+                });
+            });
+        }
+
+        function studentsListPostRefresh() {
+            RestoreDetailsState();
+            attachSearchEvents();
+            $("#yearSelect").off().on("change", function () {
+                $.get("/Students/SetSelectedYear?year=" + $(this).val(), () => {
+                    studentsListARP.refresh(true);
+                });
+            });
+        }
+    </script>
+}

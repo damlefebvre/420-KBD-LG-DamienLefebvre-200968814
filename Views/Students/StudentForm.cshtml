@@ -1,0 +1,56 @@
+@model Models.Student
+@using DAL
+@{
+    bool creating = ViewBag.Action == "Create";
+    string session = NextSession.ShortCaption;
+}
+
+@using (Html.BeginForm(ViewBag.Action as string, "Students", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <details open>
+        <summary>Informations - [@Model.Code]</summary>
+        <div class="formField">
+            <label>Prenom</label>
+            @Html.TextBoxFor(m => m.FirstName, new { @class = "form-control", required = "required" })
+        </div>
+        <div class="formField">
+            <label>Nom</label>
+            @Html.TextBoxFor(m => m.LastName, new { @class = "form-control", required = "required" })
+        </div>
+        <div class="formField">
+            <label>Date de naissance</label>
+            @Html.TextBoxFor(m => m.BirthDate, new { @class = "form-control", type = "date", required = "required" })
+        </div>
+        <div class="formField">
+            <label>Courriel</label>
+            @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email", required = "required" })
+        </div>
+        <div class="formField">
+            <label>Telephone</label>
+            @Html.TextBoxFor(m => m.Phone, new { @class = "form-control", required = "required" })
+        </div>
+        @Html.HiddenFor(m => m.Code)
+    </details>
+    if (!creating)
+    {
+<details open>
+    <summary>Inscriptions : Session @session</summary>
+    <style>
+        .select_selectedCoursesId select {
+            min-width: 350px !important;
+        }
+
+        .select_selectedCoursesId {
+            justify-content: center;
+        }
+    </style>
+    <div style="display:flex; justify-content:center;">
+        @Helper.SelectionLists("selectedCoursesId",
+            (System.Web.Mvc.SelectList)ViewBag.Registrations,
+            (System.Web.Mvc.SelectList)ViewBag.Courses)
+    </div>
+</details>
+    }
+    <button id="submit" type="submit" style="display:none"></button>
+}

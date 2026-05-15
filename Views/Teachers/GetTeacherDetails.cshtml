@@ -1,0 +1,42 @@
+@model Models.Teacher
+@using DAL
+@{
+    bool userCanWrite = Models.User.ConnectedUser != null && Models.User.ConnectedUser.CanWrite;
+    var yearsList = Model.Allocations.Select(a => a.Year).Distinct().OrderByDescending(y => y).ToList();
+}
+
+<details id="teacher_info_@Model.Id" open>
+    <summary><i class="fa fa-user-tie"></i> @Model.FullName</summary>
+    <div class="detailsInfo">
+        @if (!string.IsNullOrEmpty(Model.Avatar))
+        {
+            <div class="UserMediumAvatar" style="background:url(@Model.Avatar)"></div>
+        }
+        <div><i class="fa fa-barcode"></i> @Model.Code</div>
+        <div><i class="fa fa-phone"></i> @Model.Phone</div>
+        <div><i class="fa fa-envelope"></i> @Model.Email</div>
+        <div>@Model.SeniorityCaption</div>
+    </div>
+</details>
+
+<h4 style="margin-top:10px;">Allocations</h4>
+
+@foreach (int year in yearsList)
+{
+    var allocations = Model.Allocations
+        .Where(a => a.Year == year)
+        .OrderBy(a => a.Course.Session)
+        .ThenBy(a => a.Course.Code)
+        .ToList();
+    <details id="teacher_alloc_@year" open>
+        <summary>@year</summary>
+        @foreach (var alloc in allocations)
+        {
+            <div>
+                <a href="/Courses/Details/@alloc.CourseId">
+                    [@alloc.Course.Session] <span class="courseCode">@alloc.Course.Code</span> @alloc.Course.Title
+                </a>
+            </div>
+        }
+    </details>
+}

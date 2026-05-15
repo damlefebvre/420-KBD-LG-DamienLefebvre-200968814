@@ -1,0 +1,13 @@
+@model Models.Teacher
+@{
+    ViewBag.PageTitle = "Prof - Ajout";
+    ViewBag.Action = "Create";
+    Html.RenderPartial("TeacherForm");
+}
+
+@section Scripts {
+    <script>$(() => {
+            newSession(600);
+            initFormValidation();
+        })</script>
+}

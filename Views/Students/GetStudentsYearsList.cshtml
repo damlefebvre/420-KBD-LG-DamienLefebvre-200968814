@@ -1,0 +1,20 @@
+﻿@using DAL
+@{
+    var yearsList = DB.Students.ToList().Select(s => s.Year).Distinct().OrderByDescending(y => y).ToList();
+    int selectedYear = Session["SelectedYear"] != null ? (int)Session["SelectedYear"] : 0;
+}
+
+<select id="yearSelect" class="section roundedBorder">
+    <option value="0">Toutes les années</option>
+    @foreach (var year in yearsList)
+    {
+        if (year == selectedYear)
+        {
+            <option value="@year" selected>@year</option>
+        }
+        else
+        {
+            <option value="@year">@year</option>
+        }
+    }
+</select>

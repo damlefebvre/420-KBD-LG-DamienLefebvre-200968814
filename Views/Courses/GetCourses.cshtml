@@ -1,0 +1,33 @@
+@model IEnumerable<Models.Course>
+@using DAL
+@{
+    string searchString = Session["SearchString"] != null ? (string)Session["SearchString"] : "";
+    var sessionsList = Model.Select(c => c.Session).Distinct().OrderBy(s => s).ToList();
+
+    Func<string, string> highlight = text =>
+    {
+        if (string.IsNullOrEmpty(searchString) || string.IsNullOrEmpty(text)) return text;
+        int index = text.IndexOf(searchString, System.StringComparison.OrdinalIgnoreCase);
+        if (index < 0) return text;
+        return text.Substring(0, index)
+             + "<mark>" + text.Substring(index, searchString.Length) + "</mark>"
+             + text.Substring(index + searchString.Length);
+    };
+}
+
+@foreach (int session in sessionsList)
+{
+    var courses = Model.Where(c => c.Session == session);
+    <details id="course_details_@session" open>
+        <summary>Session @session</summary>
+        @foreach (var course in courses)
+        {
+            <div>
+                <a href="/Courses/Details/@course.Id">
+                    <span class="courseCode">@Html.Raw(highlight(course.Code))</span>
+                    @Html.Raw(highlight(course.Title))
+                </a>
+            </div>
+        }
+    </details>
+}

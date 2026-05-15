@@ -1,0 +1,29 @@
+@model IEnumerable<Models.Teacher>
+@using DAL
+@{
+    string searchString = Session["SearchString"] != null ? (string)Session["SearchString"] : "";
+
+    Func<string, string> highlight = text =>
+    {
+        if (string.IsNullOrEmpty(searchString) || string.IsNullOrEmpty(text)) return text;
+        int index = text.IndexOf(searchString, System.StringComparison.OrdinalIgnoreCase);
+        if (index < 0) return text;
+        return text.Substring(0, index)
+             + "<mark>" + text.Substring(index, searchString.Length) + "</mark>"
+             + text.Substring(index + searchString.Length);
+    };
+}
+
+@foreach (var teacher in Model)
+{
+    <div class="teacherListLayout">
+        <a href="/Teachers/Details/@teacher.Id">
+            <div style="display:flex; align-items:center; gap:8px;">
+                <div class="UserSmallAvatar" style="background:url(@teacher.Avatar)"></div>
+                <span class="teacherCode">@Html.Raw(highlight(teacher.Code))</span>
+                <span>@Html.Raw(highlight(teacher.FullName))</span>
+            </div>
+        </a>
+    </div>
+}
+

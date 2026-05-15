@@ -1,0 +1,44 @@
+@model Models.Student
+@using DAL
+@{
+    bool userCanWrite = Models.User.ConnectedUser != null && Models.User.ConnectedUser.CanWrite;
+    var yearsList = Model.Registrations.Select(r => r.Year).Distinct().OrderByDescending(y => y).ToList();
+    System.DateTime bd;
+    bool hasBirthDate = System.DateTime.TryParse(Model.BirthDate, out bd);
+    string birthDateDisplay = hasBirthDate
+        ? bd.ToString("d MMMM yyyy", new System.Globalization.CultureInfo("fr-CA"))
+        : Model.BirthDate;
+}
+
+<details id="student_info_@Model.Id" open>
+    <summary><i class="fa fa-graduation-cap"></i> @Model.FullName</summary>
+    <div class="detailsInfo">
+        <div><i class="fa fa-barcode"></i> @Model.Code</div>
+        <div><i class="fa fa-phone"></i> @Model.Phone</div>
+        <div><i class="fa fa-envelope"></i> @Model.Email</div>
+        <div><i class="fa fa-birthday-cake"></i> @birthDateDisplay</div>
+    </div>
+</details>
+
+<h4 style="margin-top:10px;">Inscriptions</h4>
+
+@foreach (int year in yearsList)
+{
+    var registrations = Model.Registrations
+        .Where(r => r.Year == year)
+        .OrderBy(r => r.Course.Session)
+        .ThenBy(r => r.Course.Code)
+        .ToList();
+
+    <details id="student_reg_@year" open>
+        <summary>@year</summary>
+        @foreach (var reg in registrations)
+        {
+            <div>
+                <a href="/Courses/Details/@reg.CourseId">
+                    [@reg.Course.Session] <span class="courseCode">@reg.Course.Code</span> @reg.Course.Title
+                </a>
+            </div>
+        }
+    </details>
+}

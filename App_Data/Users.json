@@ -1,0 +1,35 @@
+[
+  {
+    "Name": "Admin",
+    "Email": "admin@app.net",
+    "Password": "O2GYEtzXFrz+F+HNH/YxPihWIGTFLTvYad215JO7b5M=iI76Y3k2BYenrpKy+4zPuqUxVss=",
+    "Access": 3,
+    "Blocked": false,
+    "Verified": true,
+    "Notify": true,
+    "Avatar": "/App_Assets/Users/3b8cc315-9869-4eeb-acb0-9f539b33758a.jpeg",
+    "Id": 1
+  },
+  {
+    "Name": "Super",
+    "Email": "super@app.net",
+    "Password": "O2GYEtzXFrz+F+HNH/YxPihWIGTFLTvYad215JO7b5M=iI76Y3k2BYenrpKy+4zPuqUxVss=",
+    "Access": 2,
+    "Blocked": false,
+    "Verified": true,
+    "Notify": true,
+    "Avatar": "/App_Assets/Users/67e02a94-2b82-4d76-8396-9cac4db7308d.png",
+    "Id": 2
+  },
+  {
+    "Name": "User",
+    "Email": "user@app.net",
+    "Password": "O2GYEtzXFrz+F+HNH/YxPihWIGTFLTvYad215JO7b5M=iI76Y3k2BYenrpKy+4zPuqUxVss=",
+    "Access": 1,
+    "Blocked": false,
+    "Verified": true,
+    "Notify": true,
+    "Avatar": "/App_Assets/Users/13070465-e361-4d69-9073-06ebeb3c64ad.jpeg",
+    "Id": 3
+  }
+]

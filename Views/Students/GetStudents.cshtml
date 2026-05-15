@@ -1,0 +1,39 @@
+@model IEnumerable<Models.Student>
+@using DAL
+@{
+    var yearsList = DB.Students.ToList().Select(s => s.Year).Distinct().OrderByDescending(y => y).ToList();
+    string searchString = Session["SearchString"] != null ? (string)Session["SearchString"] : "";
+    int selectedYear = Session["SelectedYear"] != null ? (int)Session["SelectedYear"] : 0;
+
+    Func<string, string> highlight = text =>
+    {
+        if (string.IsNullOrEmpty(searchString) || string.IsNullOrEmpty(text)) return text;
+        int index = text.IndexOf(searchString, System.StringComparison.OrdinalIgnoreCase);
+        if (index < 0) return text;
+        return text.Substring(0, index)
+             + "<mark>" + text.Substring(index, searchString.Length) + "</mark>"
+             + text.Substring(index + searchString.Length);
+    };
+}
+
+@foreach (int year in yearsList)
+{
+    var students = Model.Where(s => s.Year == year);
+    if (students.Any())
+    {
+        <details id="student_details_@year" open>
+            <summary>Cohorte @year</summary>
+            @foreach (var student in students.OrderBy(s => s.LastName))
+            {
+                <div class="studentListLayout">
+                    <a href="/Students/Details/@student.Id">
+                        <div style="display:flex">
+                            <span class="studentCode">@Html.Raw(highlight(student.Code))</span>
+                            <div class="studentName">@Html.Raw(highlight(student.FullName))</div>
+                        </div>
+                    </a>
+                </div>
+            }
+        </details>
+    }
+}

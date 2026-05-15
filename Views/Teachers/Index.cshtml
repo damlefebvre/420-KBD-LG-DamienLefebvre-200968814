@@ -1,0 +1,41 @@
+@{ ViewBag.PageTitle = "Enseignants"; }
+<div id="TeachersListPanel">
+    <!-- Rafraichi periodiquement par AutoRefreshedPanel -->
+</div>
+@section Scripts {
+    <script>
+        let teachersListARP = null;
+        let searchTimer = null;
+
+        $(() => {
+            newSession(600);
+            teachersListARP = new AutoRefreshedPanel(
+                "TeachersListPanel",
+                "/Teachers/GetTeachers",
+                5,
+                teachersListPostRefresh);
+        })
+
+        function attachSearchEvents() {
+            $("#searchInput").off().on('keyup', function () {
+                clearTimeout(searchTimer);
+                searchTimer = setTimeout(() => {
+                    $.get("/Teachers/SetSearch?searchString=" + $("#searchInput").val(), () => {
+                        teachersListARP.refresh(true);
+                    });
+                }, 300);
+            });
+            $("#searchInput").off('search').on('search', function () {
+                clearTimeout(searchTimer);
+                $.get("/Teachers/SetSearch?searchString=" + $("#searchInput").val(), () => {
+                    teachersListARP.refresh(true);
+                });
+            });
+        }
+
+        function teachersListPostRefresh() {
+            RestoreDetailsState();
+            attachSearchEvents();
+        }
+    </script>
+}

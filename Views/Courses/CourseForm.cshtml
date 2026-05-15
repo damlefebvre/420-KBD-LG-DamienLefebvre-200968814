@@ -1,0 +1,47 @@
+﻿@model Models.Course
+@using DAL
+@{
+    bool creating = ViewBag.Action == "Create";
+    string session = NextSession.ShortCaption;
+}
+
+@using (Html.BeginForm(ViewBag.Action as string, "Courses", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <details open>
+        <summary>Informations - [@Model.Code]</summary>
+        <div class="formField">
+            <label>Session</label>
+            @Html.TextBoxFor(m => m.Session, new { @class = "form-control", type = "number", min = "1", max = "6", required = "required" })
+        </div>
+        <div class="formField">
+            <label>Sigle</label>
+            @Html.TextBoxFor(m => m.Code, new { @class = "form-control", required = "required" })
+        </div>
+        <div class="formField">
+            <label>Titre</label>
+            @Html.TextBoxFor(m => m.Title, new { @class = "form-control", required = "required" })
+        </div>
+    </details>
+    if (!creating)
+    {
+<details open>
+    <summary>Inscriptions : Session @session</summary>
+    <style>
+        .select_selectedStudentsId select {
+            min-width: 350px !important;
+        }
+
+        .select_selectedStudentsId {
+            justify-content: center;
+        }
+    </style>
+    <div style="display:flex; justify-content:center;">
+        @Helper.SelectionLists("selectedStudentsId",
+            (System.Web.Mvc.SelectList)ViewBag.Registrations,
+            (System.Web.Mvc.SelectList)ViewBag.Students)
+    </div>
+</details>
+    }
+    <button id="submit" type="submit" style="display:none"></button>
+}

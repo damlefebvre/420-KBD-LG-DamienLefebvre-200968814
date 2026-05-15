@@ -1,0 +1,40 @@
+@model Models.Course
+@using DAL
+@{
+    bool userCanWrite = Models.User.ConnectedUser != null && Models.User.ConnectedUser.CanWrite;
+    var yearsList = Model.Registrations.Select(r => r.Year).Distinct().OrderByDescending(y => y).ToList();
+}
+
+<div class="detailsInfo">
+    <div>@Model.Code</div>
+    <div>Session @Model.Session</div>
+    <div><b>@Model.Title</b></div>
+</div>
+
+<h4 style="margin-top:10px;">Etudiants inscrits</h4>
+
+@foreach (int year in yearsList)
+{
+    var registrations = Model.Registrations
+        .Where(r => r.Year == year)
+        .OrderBy(r => r.Student.LastName)
+        .ToList();
+    var teacher = Model.TeacherForYear(year);
+    <details id="course_reg_@year" open>
+        <summary>
+            Cohorte @year
+            @if (teacher != null)
+            {
+                <span> - <a href="/Teachers/Details/@teacher.Id" class="teacherLink">@teacher.FullName</a></span>
+            }
+        </summary>
+        @foreach (var reg in registrations)
+        {
+            <div>
+                <a href="/Students/Details/@reg.StudentId">
+                    <span class="studentCode">@reg.Student.Code</span> @reg.Student.FullName
+                </a>
+            </div>
+        }
+    </details>
+}

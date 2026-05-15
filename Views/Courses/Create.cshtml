@@ -1,0 +1,13 @@
+@model Models.Course
+@{
+    ViewBag.PageTitle = "Cours - Ajout";
+    ViewBag.Action = "Create";
+    Html.RenderPartial("CourseForm");
+}
+
+@section Scripts {
+    <script>$(() => {
+            newSession(600);
+            initFormValidation();
+        })</script>
+}
